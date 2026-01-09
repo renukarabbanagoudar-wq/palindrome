@@ -1,11 +1,12 @@
-def is_palindrome(text):
-    cleaned_text = text.replace(" ", "").lower()
-    return cleaned_text == cleaned_text[::-1]
+import sys
 
-if __name__ == "__main__":
-    user_input = input("Enter a string: ")
-    
-    if is_palindrome(user_input):
-        print("The given string is a Palindrome")
-    else:
-        print("The given string is NOT a Palindrome")
+if len(sys.argv) < 2:
+    print("Usage: python pali.py <string>")
+    sys.exit(1)
+
+user_input = sys.argv[1]
+
+if user_input == user_input[::-1]:
+    print("Palindrome")
+else:
+    print("Not a Palindrome")
